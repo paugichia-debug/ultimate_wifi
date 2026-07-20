@@ -1,5 +1,6 @@
 <?php
 require_once '../../config/database.php';
+require_once '../../config/config.php';
 
 // Check if logged in
 if (!isset($_SESSION['admin_logged_in']) || $_SESSION['admin_logged_in'] !== true) {
@@ -63,35 +64,35 @@ $total_revenue = $pdo->query("SELECT SUM(amount) FROM payments WHERE status = 'c
 </head>
 <body>
     <div class="container-fluid">
-        <div class="row">
+        <div class="row g-0">
             <!-- SIDEBAR -->
             <div class="col-md-2 sidebar">
                 <div class="brand">
                     <i class="fas fa-wifi" style="color: #38bdf8;"></i> Ultimate<span>Net</span>
                 </div>
                 <nav class="nav flex-column">
-                    <a href="/ultimate_wifi/dashboard.php" class="nav-link">
+                    <a href="<?php echo BASE_URL; ?>/dashboard.php" class="nav-link">
                         <i class="fas fa-th-large"></i> Dashboard
                     </a>
-                    <a href="/ultimate_wifi/modules/customers/index.php" class="nav-link">
+                    <a href="<?php echo BASE_URL; ?>/modules/customers/index.php" class="nav-link">
                         <i class="fas fa-users"></i> Customers
                     </a>
-                    <a href="/ultimate_wifi/modules/packages/index.php" class="nav-link">
+                    <a href="<?php echo BASE_URL; ?>/modules/packages/index.php" class="nav-link">
                         <i class="fas fa-box"></i> Packages
                     </a>
-                    <a href="/ultimate_wifi/modules/payments/index.php" class="nav-link active">
+                    <a href="<?php echo BASE_URL; ?>/modules/payments/index.php" class="nav-link active">
                         <i class="fas fa-credit-card"></i> Payments
                     </a>
-                    <a href="/ultimate_wifi/modules/vouchers/index.php" class="nav-link">
+                    <a href="<?php echo BASE_URL; ?>/modules/vouchers/index.php" class="nav-link">
                         <i class="fas fa-ticket-alt"></i> Vouchers
                     </a>
-                    <a href="/ultimate_wifi/modules/reports/index.php" class="nav-link">
+                    <a href="<?php echo BASE_URL; ?>/modules/reports/index.php" class="nav-link">
                         <i class="fas fa-chart-bar"></i> Reports
                     </a>
-                    <a href="/ultimate_wifi/modules/settings/index.php" class="nav-link">
+                    <a href="<?php echo BASE_URL; ?>/modules/settings/index.php" class="nav-link">
                         <i class="fas fa-cog"></i> Settings
                     </a>
-                    <a href="/ultimate_wifi/auth/logout.php" class="logout-btn">
+                    <a href="<?php echo BASE_URL; ?>/auth/logout.php" class="logout-btn">
                         <i class="fas fa-sign-out-alt"></i> Logout
                     </a>
                 </nav>
@@ -104,7 +105,7 @@ $total_revenue = $pdo->query("SELECT SUM(amount) FROM payments WHERE status = 'c
                         <h2><i class="fas fa-credit-card" style="color: #38bdf8;"></i> Payments</h2>
                         <p style="color: #94a3b8; margin: 0;">View all payment transactions</p>
                     </div>
-                    <a href="record.php" class="btn-add">
+                    <a href="<?php echo BASE_URL; ?>/modules/payments/record.php" class="btn-add">
                         <i class="fas fa-plus"></i> Record Payment
                     </a>
                 </div>
@@ -190,7 +191,7 @@ $total_revenue = $pdo->query("SELECT SUM(amount) FROM payments WHERE status = 'c
                         <i class="fas fa-credit-card"></i>
                         <h4>No Payments Yet</h4>
                         <p>Record your first payment transaction.</p>
-                        <a href="record.php" class="btn-add" style="display: inline-block; margin-top: 15px;">
+                        <a href="<?php echo BASE_URL; ?>/modules/payments/record.php" class="btn-add" style="display: inline-block; margin-top: 15px;">
                             <i class="fas fa-plus"></i> Record First Payment
                         </a>
                     </div>
