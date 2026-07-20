@@ -14,7 +14,7 @@ $total_payments = $pdo->query("SELECT SUM(amount) FROM payments WHERE status = '
 $expiring_soon = $pdo->query("SELECT COUNT(*) FROM customers WHERE expiry_date BETWEEN CURDATE() AND DATE_ADD(CURDATE(), INTERVAL 3 DAY)")->fetchColumn();
 
 // Base URL for Railway
-$base_url = 'https://accomplished-beauty.up.railway.app';
+$base_url = 'https://ultimatewifi-production.up.railway.app';
 ?>
 <!DOCTYPE html>
 <html lang="en">
