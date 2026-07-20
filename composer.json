@@ -1,0 +1,8 @@
+{
+    "name": "ultimate/wifi",
+    "description": "WiFi Billing System",
+    "type": "project",
+    "require": {
+        "bennito254/routeros-client": "^1.0"
+    }
+}
